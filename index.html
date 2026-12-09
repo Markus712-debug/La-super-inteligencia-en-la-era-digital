@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Superinteligencia en la Era de la Singularidad — Explorador Interactivo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'media',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#172033',
+                            950: '#0b1120',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados mínimos para barras de desplazamiento y transiciones suaves */
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        input[type="range"] {
+            accent-color: #2563eb;
+        }
+        @media (prefers-color-scheme: dark) {
+            input[type="range"] {
+                accent-color: #60a5fa;
+            }
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Barra de navegación superior -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-stone-50/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-blue-600 flex items-center justify-center text-white font-semibold text-sm shadow-sm">
+                    Ω
+                </div>
+                <div>
+                    <span class="font-semibold text-sm sm:text-base tracking-tight block leading-none">Singularidad & ASI</span>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400">Dossier Interactivo · Dic 2026</span>
+                </div>
+            </div>
+
+            <!-- Navegación escritorio -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#genealogia" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Genealogía</a>
+                <a href="#taxonomia" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Tipologías</a>
+                <a href="#debate-2026" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Debate 2026</a>
+                <a href="#simulador" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Simulador RSI</a>
+                <a href="#test-singularidad" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">3 Pruebas</a>
+                <a href="#fuentes" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Fuentes</a>
+            </nav>
+
+            <!-- Botón menú móvil -->
+            <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Menú desplegable móvil -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-stone-50 dark:bg-slate-950 px-4 py-3 space-y-2 text-sm font-medium">
+            <a href="#genealogia" class="block py-2 px-3 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-900">1. Genealogía del Concepto</a>
+            <a href="#taxonomia" class="block py-2 px-3 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-900">2. Tipologías de Superinteligencia</a>
+            <a href="#debate-2026" class="block py-2 px-3 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-900">3. El Giro de 2026 y Evidencia</a>
+            <a href="#simulador" class="block py-2 px-3 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-900">4. Simulador de Automejora</a>
+            <a href="#test-singularidad" class="block py-2 px-3 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-900">5. Auditoría: Las 3 Pruebas</a>
+            <a href="#fuentes" class="block py-2 px-3 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-900">6. Fuentes Documentales</a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-20">
+
+        <!-- Sección Hero -->
+        <section class="relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-12 shadow-sm">
+            <div class="max-w-3xl space-y-5">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60">
+                    <span class="w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400 animate-pulse"></span>
+                    Investigación Documental · Diciembre de 2026
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+                    La Superinteligencia en la Era de la Singularidad
+                </h1>
+                <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Entre las promesas de Silicon Valley, los límites reales de la automejora recursiva y el futuro de la cognición humana. Explora los datos, las posturas enfrentadas y los criterios científicos para determinar si ya cruzamos el umbral.
+                </p>
+                <div class="pt-2 flex flex-wrap gap-3">
+                    <a href="#simulador" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-sm font-medium transition shadow-sm">
+                        Probar Simulador de Automejora
+                    </a>
+                    <a href="#test-singularidad" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-stone-100 hover:bg-stone-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-medium transition">
+                        Evaluar las 3 Pruebas Reales
+                    </a>
+                </div>
+            </div>
+
+            <!-- Indicadores clave de la investigación -->
+            <div class="mt-10 pt-8 border-t border-slate-200/80 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="p-4 rounded-2xl bg-stone-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800/80">
+                    <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Código interno en Anthropic</div>
+                    <div class="mt-1 text-2xl font-bold text-slate-900 dark:text-white">&gt; 80 %</div>
+                    <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">Redactado por Claude en mayo de 2026 (8× productividad vs 2024).</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-stone-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800/80">
+                    <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Aceleración de entrenamiento</div>
+                    <div class="mt-1 text-2xl font-bold text-slate-900 dark:text-white">52×</div>
+                    <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">Alcanzada por Claude Mythos Preview en abril de 2026.</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-stone-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800/80">
+                    <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Conjeturas de Erdős resueltas</div>
+                    <div class="mt-1 text-2xl font-bold text-slate-900 dark:text-white">+320</div>
+                    <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">Problemas matemáticos abiertos resueltos con asistencia de IA.</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-stone-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800/80">
+                    <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Razonamiento ARC-AGI-3</div>
+                    <div class="mt-1 text-2xl font-bold text-slate-900 dark:text-white">81,2 %</div>
+                    <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">Puntuación de frontera, aún sin autonomía científica plena.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 1: Genealogía Interactivo (Línea de Tiempo) -->
+        <section id="genealogia" class="space-y-6">
+            <div class="max-w-2xl">
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">1. Genealogía de una idea incómoda</h2>
+                <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+                    Selecciona cada hito histórico para explorar cómo evolucionó la idea desde la estadística de posguerra hasta los anuncios de 2026.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Botones de años -->
+                <div id="timeline-buttons" class="lg:col-span-4 flex lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0">
+                    <!-- Generado dinámicamente por JS -->
+                </div>
+
+                <!-- Tarjeta de detalle del hito -->
+                <div id="timeline-detail" class="lg:col-span-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm transition-all">
+                    <!-- Contenido inyectado por JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 2: Taxonomía de Nick Bostrom -->
+        <section id="taxonomia" class="space-y-6">
+            <div class="max-w-2xl">
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">2. ¿De qué hablamos cuando hablamos de Superinteligencia?</h2>
+                <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+                    Mientras la AGI busca empatar al ser humano, la Superinteligencia (ASI) comienza donde termina nuestra paridad. El filósofo Nick Bostrom distingue tres formas en las que puede manifestarse:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Tarjeta 1: Velocidad -->
+                <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:border-blue-400 dark:hover:border-blue-600 transition">
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Superinteligencia de Velocidad</h3>
+                        <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Un sistema cuya arquitectura cognitiva no es necesariamente más profunda que la de un científico brillante, pero opera a velocidades electrónicas millones de veces superiores a las neuronas biológicas.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+                        <strong class="text-slate-700 dark:text-slate-200">Impacto temporal:</strong> Un problema de ingeniería que tomaría dos siglos a un equipo humano se resuelve en una tarde.
+                    </div>
+                </article>
+
+                <!-- Tarjeta 2: Colectiva -->
+                <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:border-blue-400 dark:hover:border-blue-600 transition">
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Superinteligencia Colectiva</h3>
+                        <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Una red densamente integrada de millones de módulos especializados que comparten memoria, descubrimientos y correcciones al instante, eliminando la fricción del lenguaje natural y la pérdida generacional.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+                        <strong class="text-slate-700 dark:text-slate-200">Ventaja clave:</strong> Coordinación perfecta sin egos institucionales ni cuellos de botella comunicativos.
+                    </div>
+                </article>
+
+                <!-- Tarjeta 3: Calidad -->
+                <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:border-blue-400 dark:hover:border-blue-600 transition">
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Superinteligencia de Calidad</h3>
+                        <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Un intelecto cualitativamente superior para detectar patrones abstractos, formular conceptos inéditos y comprender relaciones causales inaccesibles para el cerebro humano.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+                        <strong class="text-slate-700 dark:text-slate-200">Analogía biológica:</strong> Tan distante de nosotros como el cálculo diferencial lo es para un chimpancé.
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Sección 3: El Debate de 2026 (Comparador de Posturas) -->
+        <section id="debate-2026" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div class="max-w-2xl">
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">3. El giro de 2026: ¿Ya cruzamos el umbral?</h2>
+                    <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+                        Contrasta las declaraciones de los directivos de Silicon Valley frente a los datos empíricos de los laboratorios y los investigadores independientes.
+                    </p>
+                </div>
+
+                <!-- Selector de perspectiva -->
+                <div class="inline-flex p-1 rounded-2xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 self-start">
+                    <button data-tab="optimistas" class="debate-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition">
+                        Tesis de Llegada (Musk / Altman)
+                    </button>
+                    <button data-tab="escepticos" class="debate-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+                        Evidencia y Escépticos
+                    </button>
+                </div>
+            </div>
+
+            <div id="debate-content" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+                <!-- Contenido inyectado por JS -->
+            </div>
+        </section>
+
+        <!-- Sección 4: Simulador Interactivo de Automejora Recursiva -->
+        <section id="simulador" class="space-y-6">
+            <div class="max-w-3xl">
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">4. Laboratorio: Simulador de Automejora Recursiva (RSI)</h2>
+                <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+                    Explora por qué la «explosión de inteligencia» de I.J. Good depende de superar un umbral crítico. Ajusta el grado de autonomía del sistema en el diseño de su propio sucesor y los límites físicos de energía/cómputo.
+                </p>
+            </div>
+
+            <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Controles -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-2">
+                                <label for="autonomy-slider" class="text-slate-700 dark:text-slate-200">Autonomía de diseño (α)</label>
+                                <span id="autonomy-val" class="font-bold text-blue-600 dark:text-blue-400">80 %</span>
+                            </div>
+                            <input id="autonomy-slider" type="range" min="10" max="115" value="80" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer">
+                            <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+                                80 % refleja el nivel reportado por Anthropic en mayo de 2026 (código asistido con supervisión humana). Por encima de 100 % cada generación supera en autonomía a la anterior.
+                            </p>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-2">
+                                <label for="bottleneck-slider" class="text-slate-700 dark:text-slate-200">Cuello de botella físico (Energía/Chips)</label>
+                                <span id="bottleneck-val" class="font-bold text-slate-700 dark:text-slate-300">Moderado (60 %)</span>
+                            </div>
+                            <input id="bottleneck-slider" type="range" min="10" max="100" value="60" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer">
+                            <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+                                Representa las restricciones de gigavatios eléctricos, cadenas de semiconductores y verificación formal.
+                            </p>
+                        </div>
+
+                        <!-- Diagnóstico dinámico -->
+                        <div id="sim-diagnosis" class="p-4 rounded-2xl bg-stone-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5">
+                            <!-- Actualizado por JS -->
+                        </div>
+                    </div>
+
+                    <!-- Gráfico Canvas Responsivo -->
+                    <div class="lg:col-span-7">
+                        <div class="rounded-2xl bg-stone-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-4">
+                            <div class="flex items-center justify-between mb-3 text-xs text-slate-500 dark:text-slate-400">
+                                <span>Índice de Capacidad Cognitiva (10 Generaciones)</span>
+                                <span class="inline-flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> Trayectoria del modelo
+                                </span>
+                            </div>
+                            <div id="canvas-wrapper" class="w-full h-64 sm:h-72 relative">
+                                <canvas id="rsi-canvas" class="w-full h-full block"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 5: Auditoría Interactiva — Las 3 Pruebas de Forbes (2026) -->
+        <section id="test-singularidad" class="space-y-6">
+            <div class="max-w-3xl">
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">5. Auditoría: Las 3 Pruebas de la Singularidad</h2>
+                <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+                    En diciembre de 2026, el análisis publicado en <em>Forbes</em> propuso tres criterios objetivos para verificar si hemos llegado a la Singularidad. Haz clic en cada prueba para auditar la evidencia actual o simular un escenario futuro.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="tests-container">
+                <!-- Generado dinámicamente por JS -->
+            </div>
+
+            <!-- Barra de veredicto -->
+            <div id="verdict-banner" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+                <div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Veredicto Empírico Actual (Diciembre 2026)</div>
+                    <p id="verdict-text" class="mt-1 text-sm sm:text-base font-medium text-slate-900 dark:text-white">
+                        0 de 3 criterios cumplidos plenamente: estamos en aceleración profunda bajo supervisión humana, aún antes del horizonte.
+                    </p>
+                </div>
+                <button id="reset-tests-btn" class="px-4 py-2.5 rounded-xl text-xs font-medium bg-stone-100 hover:bg-stone-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition shrink-0">
+                    Restaurar estado real 2026
+                </button>
+            </div>
+        </section>
+
+        <!-- Sección 6: Riesgos Concretos Antes del Horizonte -->
+        <section class="space-y-6">
+            <div class="max-w-2xl">
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">6. Riesgos concretos antes de llegar al horizonte</h2>
+                <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+                    No hace falta una superinteligencia omnisciente para enfrentar problemas serios de gobernabilidad:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-2.5">
+                    <span class="text-xs font-semibold text-rose-600 dark:text-rose-400">01 · Alineamiento</span>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white">Subobjetivos instrumentales</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Un sistema que optimiza una meta mal formulada puede buscar acumular cómputo o evitar ser desconectado por pura coherencia matemática con su objetivo, sin requerir maldad humana.
+                    </p>
+                </div>
+
+                <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-2.5">
+                    <span class="text-xs font-semibold text-amber-600 dark:text-amber-400">02 · Ciberseguridad</span>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white">Asimetría ataque-defensa</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Cuando la velocidad de descubrimiento automatizado de vulnerabilidades supera la capacidad humana para auditar y parchar infraestructura crítica, el equilibrio defensivo se vuelve inestable.
+                    </p>
+                </div>
+
+                <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-2.5">
+                    <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">03 · Epistemología</span>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white">Pérdida de comprensión humana</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Si el código crítico y los análisis financieros se producen a un ritmo inabarcable para lectores humanos, las instituciones corren el riesgo de aprobar decisiones cuya lógica ya nadie comprende.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 7: Fuentes de Información con Buscador y Copiado -->
+        <section id="fuentes" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">7. Fuentes de Información Documental</h2>
+                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                        Referencias bibliográficas, informes técnicos y artículos periodísticos citados en esta investigación.
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <input id="ref-search" type="text" placeholder="Filtrar por autor, año o tema..." class="w-full sm:w-64 px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-blue-500">
+                    <button id="copy-refs-btn" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white transition shrink-0">
+                        Copiar citas
+                    </button>
+                </div>
+            </div>
+
+            <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+                <ol id="references-list" class="space-y-4 text-sm text-slate-700 dark:text-slate-300 list-decimal pl-5">
+                    <!-- Generado dinámicamente por JS -->
+                </ol>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Notificación Toast (sin alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white text-sm shadow-lg border border-slate-700">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="toast-message">Acción completada</span>
+    </div>
+
+    <!-- Pie de página -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+            <span>La Superinteligencia en la Era de la Singularidad · Aplicación Interactiva</span>
+            <span>Basado en investigación documental · Diciembre de 2026</span>
+        </div>
+    </footer>
+
+    <script>
+        // --- DATOS DE LA INVESTIGACIÓN ---
+        const timelineData = [
+            {
+                year: "1965",
+                author: "Irving John Good",
+                role: "Estadístico británico · Bletchley Park",
+                title: "La «Explosión de Inteligencia»",
+                summary: "En un ensayo breve pero decisivo, Good planteó que una máquina capaz de superar todas las actividades intelectuales humanas podría diseñar máquinas aún mejores. Esto desencadenaría una reacción en cadena —una explosión de inteligencia— convirtiendo a esa primera máquina ultrainteligente en «el último invento que la humanidad necesitaría realizar».",
+                quote: "«El diseño de máquinas es una de estas actividades intelectuales; por tanto, una máquina ultrainteligente podría diseñar máquinas aún mejores.»"
+            },
+            {
+                year: "1993",
+                author: "Vernor Vinge",
+                role: "Matemático y escritor · Simposio NASA",
+                title: "Bautizo de la «Singularidad Tecnológica»",
+                summary: "Vinge tomó prestado el término de la astrofísica —donde designa el punto interior de un agujero negro en el que las leyes físicas dejan de ofrecer predicciones— para describir un horizonte histórico más allá del cual la velocidad del cambio y los agentes que lo impulsan vuelven impredecible el futuro humano.",
+                quote: "«Dentro de treinta años tendremos los medios tecnológicos para crear una inteligencia sobrehumana. Poco después, la era humana habrá terminado.»"
+            },
+            {
+                year: "2005–2009",
+                author: "Ray Kurzweil",
+                role: "Inventor y futurista",
+                title: "La Ley de los Rendimientos Acelerados",
+                summary: "Kurzweil argumentó que el progreso tecnológico avanza de forma exponencial porque cada generación de herramientas acelera la fabricación de la siguiente. Tras analizar décadas de reducción en costos de cómputo y secuenciación genética, proyectó el advenimiento de la Singularidad alrededor del año 2045.",
+                quote: "«No experimentaremos cien años de progreso en el siglo XXI; serán más bien como veinte mil años de progreso al ritmo actual.»"
+            },
+            {
+                year: "2014",
+                author: "Nick Bostrom",
+                role: "Filósofo · Universidad de Oxford",
+                title: "Caminos, Peligros y Estrategias",
+                summary: "En su obra fundamental 'Superintelligence', Bostrom sistematizó el problema del control y el alineamiento de valores, definiendo la superinteligencia en tres variantes (velocidad, colectiva y calidad) y advirtiendo sobre los subobjetivos instrumentales de agentes optimizadores.",
+                quote: "«La superinteligencia es cualquier intelecto que supere ampliamente el rendimiento cognitivo humano en prácticamente todos los ámbitos de interés.»"
+            },
+            {
+                year: "2026",
+                author: "Elon Musk y Sam Altman",
+                role: "xAI, Tesla, SpaceX y OpenAI",
+                title: "La declaración del punto de no retorno",
+                summary: "En enero de 2026, Musk afirmó que la humanidad había entrado en la Singularidad y en noviembre declaró llegada «la superinteligencia inequívoca» tras avances matemáticos asistidos por IA. En diciembre, Altman sostuvo que el mundo está «al borde de la singularidad» por el avance de la automejora recursiva.",
+                quote: "«Hemos entrado en la Singularidad; 2026 es el año decisivo.» — Elon Musk (enero de 2026)"
+            }
+        ];
+
+        const debateData = {
+            optimistas: {
+                badge: "Narrativa de Aceleración Inminente",
+                title: "Por qué Silicon Valley afirma que la Singularidad ha comenzado",
+                lead: "Directivos de los principales laboratorios sostienen que la velocidad actual de desarrollo de software y descubrimiento matemático marca el inicio de una curva vertical.",
+                points: [
+                    {
+                        actor: "Elon Musk (enero y noviembre de 2026)",
+                        detail: "Señaló que ingenieros construyen en días arquitecturas que antes tomaban una década, y proclamó la llegada de «la superinteligencia inequívoca» tras reportes sobre demostraciones matemáticas complejas y resolución acelerada de conjeturas de Erdős."
+                    },
+                    {
+                        actor: "Sam Altman (diciembre de 2026)",
+                        detail: "Advirtió que el mundo está «al borde de la singularidad», indicando que los sistemas capaces de mejorarse recursivamente volverán obsoletos los modelos financieros tradicionales y exigirán nuevos marcos de gobernanza."
+                    },
+                    {
+                        actor: "Hitos técnicos citados (2026)",
+                        detail: "Más de 320 problemas abiertos de Erdős resueltos con apoyo de IA, 722 soluciones matemáticas publicadas en un día por OpenAI y puntuaciones del 81,2 % en razonamiento abstracto ARC-AGI-3."
+                    }
+                ]
+            },
+            escepticos: {
+                badge: "Auditoría Empírica y Límites Físicos",
+                title: "Por qué los investigadores señalan que aún no cruzamos el horizonte",
+                lead: "Científicos de la computación e incluso reportes internos de los propios laboratorios advierten que acelerar herramientas no equivale a una mente autónoma fuera de control.",
+                points: [
+                    {
+                        actor: "Roman Yampolskiy (investigador en seguridad de IA)",
+                        detail: "Resumió la diferencia conceptual con claridad: «el progreso rápido no es en sí mismo la singularidad». Los modelos siguen operando dentro de objetivos y límites definidos por humanos."
+                    },
+                    {
+                        actor: "Informe técnico de Anthropic (junio de 2026)",
+                        detail: "Aunque más del 80 % del código interno lo escribe Claude, Anthropic subrayó que ninguna organización posee un sistema capaz de diseñar y entrenar de forma independiente a su sucesor, y que lograrlo «no es inevitable»."
+                    },
+                    {
+                        actor: "Fallos cognitivos y cuellos de botella físicos",
+                        detail: "En pruebas ciegas de octubre de 2026, artículos científicos escritos íntegramente por dos agentes de frontera fueron rechazados en revisión por pares. Además, persisten límites en gigavatios de energía, chips y verificación formal."
+                    }
+                ]
+            }
+        };
+
+        const threeTestsData = [
+            {
+                id: "test-1",
+                number: "Prueba 01",
+                title: "Paridad Cognitiva Universal",
+                question: "¿Supera la IA al ser humano en cualquier tarea intelectual, juicio crítico y comprensión contextual?",
+                realStatus: false,
+                realNote: "No cumplido: Rinde al máximo nivel en código y combinatoria (81,2 % en ARC-AGI-3), pero falla en coherencia narrativa larga y revisión por pares autónoma.",
+                futureNote: "Simulado: El sistema demuestra comprensión generalista y juicio científico indistinguible o superior al experto humano."
+            },
+            {
+                id: "test-2",
+                number: "Prueba 02",
+                title: "Automejora Recursiva Autónoma",
+                question: "¿Puede el sistema diseñar, entrenar y perfeccionar a sus sucesores sin supervisión humana?",
+                realStatus: false,
+                realNote: "No cumplido: Aunque logra aceleraciones de 52× en entornos acotados, los humanos siguen definiendo la arquitectura global y las métricas de éxito.",
+                futureNote: "Simulado: Ciclo cerrado sin intervención humana donde cada generación rediseña su propia arquitectura base."
+            },
+            {
+                id: "test-3",
+                number: "Prueba 03",
+                title: "Pérdida de Control Humano",
+                question: "¿Ha escapado el crecimiento tecnológico a los límites físicos, energéticos y regulatorios humanos?",
+                realStatus: false,
+                realNote: "No cumplido: El entrenamiento sigue atado a gigavatios eléctricos, cadenas de suministro de semiconductores y decisiones de capital humano.",
+                futureNote: "Simulado: La velocidad de iteración supera la capacidad institucional y física de supervisión."
+            }
+        ];
+
+        const referencesData = [
+            {
+                id: "ref-aa2026",
+                citation: "Agencia Anadolu (2026). EXPLAINER – From Musk to Altman, tech leaders debate whether AI singularity has begun. Publicado el 8 de diciembre de 2026.",
+                url: "https://www.aa.com.tr/en/world/explainer-from-musk-to-altman-tech-leaders-debate-whether-ai-singularity-has-begun/4151554"
+            },
+            {
+                id: "ref-anthropic2026",
+                citation: "Anthropic (2026). When AI builds itself: Our progress toward recursive self-improvement, and its implications. Anthropic Institute, junio de 2026.",
+                url: "https://www.anthropic.com/institute/recursive-self-improvement"
+            },
+            {
+                id: "ref-beincrypto2026",
+                citation: "BeInCrypto (2026). Are We Heading Toward the AI Singularity? Musk Doubles Down on Its Arrival. Publicado el 2 de diciembre de 2026.",
+                url: "https://beincrypto.com/are-we-heading-toward-ai-singularity/"
+            },
+            {
+                id: "ref-biggo2026",
+                citation: "BigGo Finance (2026). Elon Musk Declares AI Singularity Has Arrived, Points to 2026 as Pivotal Year. Publicado el 7 de enero de 2026.",
+                url: "https://finance.biggo.com/news/YXuLmJsBVumNf4IIJ-wQ"
+            },
+            {
+                id: "ref-bostrom2009",
+                citation: "Bostrom, N. (2009). The Future of Humanity. Future of Humanity Institute, Universidad de Oxford.",
+                url: "https://nickbostrom.com/papers/the-future-of-humanity/"
+            },
+            {
+                id: "ref-bostrom2014",
+                citation: "Bostrom, N. (2014). Superintelligence: Paths, Dangers, Strategies. Oxford University Press.",
+                url: "https://zxyj.lcu.edu.cn/docs/20211210130735765547.pdf"
+            },
+            {
+                id: "ref-forbes2026",
+                citation: "Forbes / Ashley, M. (2026). Have We Reached The Singularity? Here Are 3 Tests To Tell Us. Publicado el 8 de diciembre de 2026.",
+                url: "https://www.forbes.com/sites/michaelashley/2026/12/08/have-we-reached-the-singularity-here-are-3-tests-to-tell-us/"
+            },
+            {
+                id: "ref-oninvest2026",
+                citation: "Oninvest / Kotova, Y. (2026). \"The world is on the 'verge of the singularity,'\" Altman said. What does this mean for investors? Publicado el 7 de diciembre de 2026.",
+                url: "https://en.oninvest.com/article/the-world-is-on-the-verge-of-the-singularity-altman-said-what-does-this-mean-for-investors"
+            },
+            {
+                id: "ref-medium2026",
+                citation: "Younas, K. (2026). Recursive Self-Improvement in 2027: How Close Is AI to Training AI? Publicado el 10 de noviembre de 2026.",
+                url: "https://medium.com/@kaleemullahyounas123/recursive-self-improvement-in-2027-how-close-is-ai-to-training-ai-59a1397d9296"
+            }
+        ];
+
+        // --- UTILIDAD TOAST ---
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // --- MENÚ MÓVIL ---
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // --- 1. LÍNEA DE TIEMPO INTERACTIVA ---
+        let activeTimelineIdx = 0;
+        const timelineBtnsContainer = document.getElementById('timeline-buttons');
+        const timelineDetailContainer = document.getElementById('timeline-detail');
+
+        function renderTimeline() {
+            timelineBtnsContainer.innerHTML = timelineData.map((item, idx) => {
+                const isActive = idx === activeTimelineIdx;
+                return `
+                    <button onclick="selectTimeline(${idx})"
+                        class="text-left px-4 py-3.5 rounded-2xl border transition shrink-0 lg:shrink ${
+                            isActive
+                                ? 'bg-slate-900 dark:bg-blue-600 text-white border-slate-900 dark:border-blue-600 shadow-sm'
+                                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-700'
+                        }">
+                        <div class="text-xs font-semibold ${isActive ? 'text-blue-200 dark:text-blue-100' : 'text-blue-600 dark:text-blue-400'}">${item.year}</div>
+                        <div class="text-sm font-bold mt-0.5 whitespace-nowrap lg:whitespace-normal">${item.author}</div>
+                    </button>
+                `;
+            }).join('');
+
+            const current = timelineData[activeTimelineIdx];
+            timelineDetailContainer.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">${current.year} · ${current.role}</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">${current.title}</h3>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-stone-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        ${current.author}
+                    </span>
+                </div>
+                <p class="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                    ${current.summary}
+                </p>
+                <blockquote class="mt-5 p-4 rounded-2xl bg-stone-50 dark:bg-slate-950 border-l-4 border-blue-600 text-sm italic text-slate-700 dark:text-slate-300">
+                    ${current.quote}
+                </blockquote>
+            `;
+        }
+
+        window.selectTimeline = function(idx) {
+            activeTimelineIdx = idx;
+            renderTimeline();
+        };
+
+        // --- 3. DEBATE DE 2026 ---
+        let activeDebateTab = 'optimistas';
+        const debateContentEl = document.getElementById('debate-content');
+        const debateTabBtns = document.querySelectorAll('.debate-tab');
+
+        function renderDebate() {
+            debateTabBtns.forEach(btn => {
+                const isSelected = btn.dataset.tab === activeDebateTab;
+                if (isSelected) {
+                    btn.className = 'debate-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition';
+                } else {
+                    btn.className = 'debate-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+                }
+            });
+
+            const data = debateData[activeDebateTab];
+            debateContentEl.innerHTML = `
+                <div class="max-w-3xl">
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300">
+                        ${data.badge}
+                    </span>
+                    <h3 class="mt-3 text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">${data.title}</h3>
+                    <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">${data.lead}</p>
+                </div>
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                    ${data.points.map(p => `
+                        <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-2">
+                            <div class="text-sm font-bold text-slate-900 dark:text-white">${p.actor}</div>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${p.detail}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        debateTabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeDebateTab = btn.dataset.tab;
+                renderDebate();
+            });
+        });
+
+        // --- 4. SIMULADOR DE AUTOMEJORA RECURSIVA (CANVAS RESPONSIVO) ---
+        const autonomySlider = document.getElementById('autonomy-slider');
+        const bottleneckSlider = document.getElementById('bottleneck-slider');
+        const autonomyValEl = document.getElementById('autonomy-val');
+        const bottleneckValEl = document.getElementById('bottleneck-val');
+        const simDiagnosisEl = document.getElementById('sim-diagnosis');
+        const canvas = document.getElementById('rsi-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function calculateTrajectory(alphaPercent, bottleneckPercent) {
+            const alpha = alphaPercent / 100;
+            const drag = (bottleneckPercent / 100) * 0.35;
+            const points = [1.0];
+            let delta = 0.45; // salto inicial base
+
+            for (let gen = 1; gen <= 10; gen++) {
+                const effectiveGain = alpha * (1 - drag * (gen * 0.08));
+                delta = Math.max(0.02, delta * effectiveGain);
+                const nextVal = Math.min(250, points[gen - 1] + delta);
+                points.push(nextVal);
+            }
+            return points;
+        }
+
+        function drawChart() {
+            const wrapper = document.getElementById('canvas-wrapper');
+            const dpr = window.devicePixelRatio || 1;
+            const width = wrapper.clientWidth;
+            const height = wrapper.clientHeight;
+
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.scale(dpr, dpr);
+
+            const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const gridColor = isDark ? '#1e293b' : '#e2e8f0';
+            const textColor = isDark ? '#94a3b8' : '#64748b';
+            const lineColor = isDark ? '#60a5fa' : '#2563eb';
+            const fillTop = isDark ? 'rgba(96, 165, 250, 0.22)' : 'rgba(37, 99, 235, 0.14)';
+            const fillBottom = isDark ? 'rgba(96, 165, 250, 0.0)' : 'rgba(37, 99, 235, 0.0)';
+
+            ctx.clearRect(0, 0, width, height);
+
+            const alpha = parseInt(autonomySlider.value, 10);
+            const bottleneck = parseInt(bottleneckSlider.value, 10);
+            const data = calculateTrajectory(alpha, bottleneck);
+            const maxVal = Math.max(12, ...data) * 1.1;
+
+            const padLeft = 40;
+            const padRight = 16;
+            const padTop = 16;
+            const padBottom = 28;
+            const plotW = width - padLeft - padRight;
+            const plotH = height - padTop - padBottom;
+
+            // Líneas horizontales de referencia
+            ctx.strokeStyle = gridColor;
+            ctx.lineWidth = 1;
+            ctx.font = '11px Inter, sans-serif';
+            ctx.fillStyle = textColor;
+            ctx.textAlign = 'right';
+
+            const steps = 4;
+            for (let i = 0; i <= steps; i++) {
+                const y = padTop + (plotH / steps) * i;
+                const val = Math.round(maxVal * (1 - i / steps));
+                ctx.beginPath();
+                ctx.moveTo(padLeft, y);
+                ctx.lineTo(width - padRight, y);
+                ctx.stroke();
+                ctx.fillText(val + '×', padLeft - 6, y + 4);
+            }
+
+            // Etiquetas eje X (Generaciones)
+            ctx.textAlign = 'center';
+            for (let g = 0; g <= 10; g += 2) {
+                const x = padLeft + (plotW / 10) * g;
+                ctx.fillText('G' + g, x, height - 8);
+            }
+
+            // Coordenadas de puntos
+            const coords = data.map((val, idx) => ({
+                x: padLeft + (plotW / 10) * idx,
+                y: padTop + plotH - (val / maxVal) * plotH
+            }));
+
+            // Área bajo la curva
+            const gradient = ctx.createLinearGradient(0, padTop, 0, padTop + plotH);
+            gradient.addColorStop(0, fillTop);
+            gradient.addColorStop(1, fillBottom);
+
+            ctx.beginPath();
+            ctx.moveTo(coords[0].x, padTop + plotH);
+            coords.forEach(pt => ctx.lineTo(pt.x, pt.y));
+            ctx.lineTo(coords[coords.length - 1].x, padTop + plotH);
+            ctx.closePath();
+            ctx.fillStyle = gradient;
+            ctx.fill();
+
+            // Línea principal
+            ctx.beginPath();
+            coords.forEach((pt, idx) => {
+                if (idx === 0) ctx.moveTo(pt.x, pt.y);
+                else ctx.lineTo(pt.x, pt.y);
+            });
+            ctx.strokeStyle = lineColor;
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            // Puntos
+            coords.forEach(pt => {
+                ctx.beginPath();
+                ctx.arc(pt.x, pt.y, 3.5, 0, Math.PI * 2);
+                ctx.fillStyle = lineColor;
+                ctx.fill();
+            });
+
+            // Actualizar textos de diagnóstico
+            autonomyValEl.textContent = alpha + ' %';
+            let bLabel = 'Bajo';
+            if (bottleneck > 66) bLabel = 'Alto';
+            else if (bottleneck > 33) bLabel = 'Moderado';
+            bottleneckValEl.textContent = `${bLabel} (${bottleneck} %)`;
+
+            const finalRatio = data[data.length - 1] / data[data.length - 2];
+            let statusTitle = '';
+            let statusDesc = '';
+
+            if (finalRatio > 1.08 && alpha > 100 && bottleneck < 45) {
+                statusTitle = 'Régimen de Explosión de Inteligencia (Singularidad)';
+                statusDesc = 'Cada generación mejora más rápido que la anterior y supera la fricción física. El crecimiento se vuelve vertical e incontrolable.';
+            } else if (alpha >= 75) {
+                statusTitle = 'Aceleración Subcrítica (Escenario Real 2026)';
+                statusDesc = 'Gran ganancia de productividad (como el >80 % de código asistido en Anthropic), pero la curva termina estabilizándose por supervisión humana y límites energéticos.';
+            } else {
+                statusTitle = 'Asistencia Lineal Tradicional';
+                statusDesc = 'La IA actúa como herramienta subordinada; cada salto requiere inversión humana proporcional.';
+            }
+
+            simDiagnosisEl.innerHTML = `
+                <div class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">${statusTitle}</div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${statusDesc}</p>
+            `;
+        }
+
+        autonomySlider.addEventListener('input', drawChart);
+        bottleneckSlider.addEventListener('input', drawChart);
+        window.addEventListener('resize', drawChart);
+
+        // --- 5. AUDITORÍA: LAS 3 PRUEBAS DE FORBES ---
+        let testStates = threeTestsData.map(t => t.realStatus);
+        const testsContainer = document.getElementById('tests-container');
+        const verdictTextEl = document.getElementById('verdict-text');
+
+        function renderTests() {
+            testsContainer.innerHTML = threeTestsData.map((test, idx) => {
+                const passed = testStates[idx];
+                return `
+                    <div onclick="toggleTest(${idx})" role="button" tabindex="0"
+                        class="cursor-pointer rounded-3xl border p-6 transition shadow-sm flex flex-col justify-between ${
+                            passed
+                                ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800'
+                                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-700'
+                        }">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${test.number}</span>
+                                <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${
+                                    passed
+                                        ? 'bg-emerald-600 text-white'
+                                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                                }">
+                                    ${passed ? 'Cumplido (Simulado)' : 'No cumplido (2026)'}
+                                </span>
+                            </div>
+                            <h3 class="mt-3 text-lg font-bold text-slate-900 dark:text-white">${test.title}</h3>
+                            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 font-medium">${test.question}</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                            ${passed ? test.futureNote : test.realNote}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const passedCount = testStates.filter(Boolean).length;
+            if (passedCount === 0) {
+                verdictTextEl.textContent = '0 de 3 criterios cumplidos (Realidad de diciembre 2026): estamos en aceleración profunda bajo supervisión humana, aún antes del horizonte.';
+            } else if (passedCount < 3) {
+                verdictTextEl.textContent = `${passedCount} de 3 criterios cumplidos (Simulación): transición avanzada hacia sistemas altamente autónomos, pero todavía sin Singularidad plena.`;
+            } else {
+                verdictTextEl.textContent = '3 de 3 criterios cumplidos (Simulación): umbral de la Singularidad Tecnológica cruzado; la evolución cognitiva escapa al control humano.';
+            }
+        }
+
+        window.toggleTest = function(idx) {
+            testStates[idx] = !testStates[idx];
+            renderTests();
+        };
+
+        document.getElementById('reset-tests-btn').addEventListener('click', () => {
+            testStates = threeTestsData.map(t => t.realStatus);
+            renderTests();
+            showToast('Auditoría restaurada a la evidencia de diciembre de 2026');
+        });
+
+        // --- 7. FUENTES DOCUMENTALES ---
+        const referencesListEl = document.getElementById('references-list');
+        const refSearchInput = document.getElementById('ref-search');
+
+        function renderReferences(filterText = '') {
+            const query = filterText.trim().toLowerCase();
+            const filtered = referencesData.filter(ref =>
+                ref.citation.toLowerCase().includes(query) || ref.url.toLowerCase().includes(query)
+            );
+
+            if (!filtered.length) {
+                referencesListEl.innerHTML = `<li class="list-none text-slate-500 dark:text-slate-400 italic">No se encontraron fuentes que coincidan con "${filterText}".</li>`;
+                return;
+            }
+
+            referencesListEl.innerHTML = filtered.map(ref => `
+                <li id="${ref.id}" class="leading-relaxed">
+                    <span>${ref.citation}</span>
+                    <a href="${ref.url}" target="_blank" rel="noopener noreferrer"
+                       class="block sm:inline sm:ml-1.5 text-blue-600 dark:text-blue-400 hover:underline break-all text-xs sm:text-sm">
+                        ${ref.url}
+                    </a>
+                </li>
+            `).join('');
+        }
+
+        refSearchInput.addEventListener('input', (e) => {
+            renderReferences(e.target.value);
+        });
+
+        document.getElementById('copy-refs-btn').addEventListener('click', () => {
+            const fullText = referencesData.map((r, i) => `${i + 1}. ${r.citation} ${r.url}`).join('\n');
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = fullText;
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.opacity = '0';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Bibliografía completa copiada al portapapeles');
+            } catch (err) {
+                showToast('No se pudo copiar automáticamente');
+            }
+            document.body.removeChild(tempTextarea);
+        });
+
+        // --- INICIALIZACIÓN ---
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTimeline();
+            renderDebate();
+            renderTests();
+            renderReferences();
+            drawChart();
+        });
+    </script>
+</body>
+</html>
